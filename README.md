@@ -1,87 +1,294 @@
-# RepoLens
+# RepoLens 🔍
+### AI-Powered GitHub Repository Analyzer
 
-**Understand Any Codebase. Instantly.**
+RepoLens is an intelligent repository analysis platform that helps developers understand the internal structure, dependencies, complexity, and architecture of GitHub repositories.
 
-RepoLens is an AI-powered GitHub repository analysis platform that fetches public GitHub repositories, performs multi-language static code analysis (Python AST, JavaScript/TypeScript, and configuration metadata), builds interactive dependency graphs with NetworkX and React Flow, computes architectural & complexity insights, and provides a grounded AI repository assistant.
+Instead of manually exploring hundreds of files, developers can analyze a repository, visualize its dependencies, explore source code, identify structural insights, and interact with an AI assistant that answers questions grounded in the analyzed codebase.
 
-## Features
+**🌐 Live Demo:** https://repo-lens-psi-kohl.vercel.app
 
-- **GitHub Repository Integration**: URL validation, metadata retrieval, concurrent bounded file fetching, rate-limit handling, and SQLite caching with optional force re-analysis.
-- **Multi-Language Static Analysis**: Python AST extraction (functions, methods, nested functions, classes, inheritance, arguments, docstrings, cyclomatic complexity, `__main__` entry points) plus JS/TS/Go/Rust/Config parsing.
-- **Interactive File Explorer & Code Viewer**: Hierarchical directory tree, language filtering, syntax-highlighted code viewer, file responsibility summary, clickable cross-file import navigation, and jump-to-line symbol inspector.
-- **Interactive Dependency Graph**: Powered by React Flow & NetworkX with topological/layered layout, minimap, zoom/pan, neighborhood isolation, external package toggle, and circular dependency detection.
-- **Code Insights Dashboard**: Recharts visualizations for language breakdown, directory footprint, complexity hotspots, hub modules, class inheritance hierarchies, and circular import cycles.
-- **Grounded AI Repository Assistant**: Answers codebase questions using retrieved AST symbols, dependency edges, and source snippets via Gemini API (or OpenAI-compatible API), with deterministic grounded static fallback when no API key is configured.
+**⚙️ Backend API:** https://repolens-0h5t.onrender.com
 
-## Project Structure
+**📖 API Documentation:** https://repolens-0h5t.onrender.com/docs
+
+---
+
+## ✨ Features
+
+### 1. Repository Analysis
+- Analyze public GitHub repositories.
+- Extract repository structure and source files.
+- Support multi-language static code parsing.
+- Track repository analysis progress.
+
+### 2. Interactive Dependency Graph
+- Visualize relationships between source files.
+- Explore internal dependencies interactively.
+- Identify dependency cycles and structural relationships.
+
+### 3. Code Insights
+- Analyze code complexity.
+- Identify dependency cycles.
+- Generate repository-level structural insights.
+- Explore statistics about the analyzed codebase.
+
+### 4. Syntax-Highlighted Code Explorer
+- Browse repository files.
+- Explore source code with syntax highlighting.
+- Search and filter files.
+- Inspect individual file details and symbols.
+
+### 5. AI-Powered Assistant
+- Ask questions about an analyzed repository.
+- Receive context-grounded answers based on repository information.
+- Explore code functionality and dependencies through natural language.
+- Maintain and manage conversation history.
+
+### 6. Interactive Dashboard
+- View repository statistics and analysis summaries.
+- Explore visual charts and insights.
+- Monitor repository analysis progress.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| UI & Styling | Tailwind CSS |
+| Visualization | Recharts, React Flow |
+| Backend | Python, FastAPI |
+| Database | SQLite, SQLAlchemy |
+| Data Validation | Pydantic |
+| Code Analysis | Static parsing, NetworkX |
+| AI Integration | Google Gemini |
+| Testing | Pytest, Vitest |
+| Deployment | Vercel, Render |
+
+---
+
+## 🏗️ Architecture
+
+RepoLens follows a client-server architecture.
+
+- **Frontend:** React application responsible for the dashboard, repository explorer, dependency visualization, code insights, and AI assistant interface.
+- **Backend:** FastAPI application responsible for repository analysis, code parsing, dependency extraction, database operations, and AI integration.
+- **Database:** SQLite with SQLAlchemy for storing repository analysis information.
+- **AI Layer:** Gemini-powered assistant for answering questions using repository context.
+
+---
+
+## 📁 Project Structure
 
 ```text
 RepoLens/
+│
 ├── backend/
 │   ├── app/
-│   │   ├── analyzers/      # Python AST, multi-language parser, NetworkX dependency graph
-│   │   ├── api/            # FastAPI route handlers (/api/v1/repositories/...)
-│   │   ├── core/           # Pydantic settings & configuration
-│   │   ├── database/       # SQLAlchemy engine, session, SQLite schema migration
-│   │   ├── models/         # Repository, RepositoryFile, Symbol, Dependency, ChatMessage
-│   │   ├── schemas/        # Pydantic v2 request/response models
-│   │   ├── services/       # GitHub client, analyzer pipeline, grounded AI assistant
-│   │   ├── compat.py       # Python 3.14 compatibility patch
-│   │   └── main.py         # FastAPI entry point
-│   ├── tests/              # Pytest unit & integration tests
-│   └── requirements.txt
-└── frontend/
-    ├── src/
-    │   ├── components/     # Dashboard, Explorer, DependencyGraph, CodeInsights, AIAssistant
-    │   ├── services/       # Typed API client
-    │   ├── test/           # Vitest + Testing Library tests
-    │   ├── types/          # TypeScript interfaces
-    │   └── utils/          # Syntax highlighter
-    ├── package.json
-    └── vite.config.ts
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── start_backend.bat
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── App.tsx
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── .gitignore
+└── README.md
 ```
 
-## Configuration
+---
 
-Copy `.env.example` to `.env` (in the project root or `backend/`) if you want to configure optional keys:
+## 🚀 Getting Started
 
-- `GITHUB_TOKEN`: Optional GitHub personal access token for higher API rate limits.
-- `GEMINI_API_KEY`: Optional Google Gemini API key to enable full natural-language AI explanations (when omitted, the AI Assistant runs in Grounded Static Analysis Mode).
+### Prerequisites
 
-## Getting Started
+- Python 3.11 or later
+- Node.js and npm
+- Git
+- Google Gemini API key
 
-### 1. Backend (FastAPI)
+### 1. Clone the repository
 
-```powershell
+```bash
+git clone https://github.com/Moulya-k-m/RepoLens.git
+cd RepoLens
+```
+
+### 2. Backend Setup
+
+```bash
 cd backend
-.\venv\Scripts\activate  # or: python -m venv .venv && .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+python -m venv venv
 ```
 
-### 2. Frontend (React + Vite)
+Activate the virtual environment.
+
+**Windows:**
 
 ```powershell
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure your environment variables using a `.env` file.
+
+```env
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=your_supported_gemini_model
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+Backend API: `http://localhost:8000`
+
+API documentation: `http://localhost:8000/docs`
+
+### 3. Frontend Setup
+
+Open a new terminal:
+
+```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file in the frontend directory:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. Vite proxies `/api` and `/health` requests to `http://127.0.0.1:8000`.
+Frontend: `http://localhost:5173`
 
-## Running Tests
+---
+
+## 🧪 Testing
+
+### Backend Tests
+
+```bash
+cd backend
+pytest
+```
+
+### Frontend Tests
+
+```bash
+cd frontend
+npm run test
+```
+
+### TypeScript Type Checking
+
+```bash
+npm run typecheck
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+---
+
+## ☁️ Deployment
+
+RepoLens is deployed using:
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+
+**Live Application:** https://repo-lens-psi-kohl.vercel.app
+
+**Backend Health Check:** https://repolens-0h5t.onrender.com/health
+
+The frontend communicates with the deployed backend through the `VITE_API_BASE_URL` environment variable.
+
+Sensitive API keys are configured through hosting environment variables and should never be committed to the repository.
+
+---
+
+## 🔐 Environment Variables
 
 ### Backend
 
-```powershell
-.\backend\venv\Scripts\python.exe -m pytest backend/tests -v
-```
+| Variable | Description |
+|---|---|
+| `LLM_PROVIDER` | AI provider selection |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `GEMINI_MODEL` | Gemini model selection |
+| `GITHUB_TOKEN` | Optional GitHub API token |
+| `DATABASE_URL` | Database connection URL |
 
 ### Frontend
 
-```powershell
-cd frontend
-npm run typecheck
-npm test
-npm run build
-```
+| Variable | Description |
+|---|---|
+| `VITE_API_BASE_URL` | Backend API base URL |
+
+---
+
+## 🎯 Project Objectives
+
+- Simplify the understanding of complex GitHub repositories.
+- Automate structural and dependency analysis.
+- Make codebase exploration more interactive.
+- Identify potential architectural issues.
+- Provide an AI-assisted interface for understanding source code.
+
+---
+
+## 🔮 Future Enhancements
+
+- Advanced repository comparison.
+- Deeper code quality and maintainability analysis.
+- Enhanced security and vulnerability insights.
+- More comprehensive programming language support.
+- Advanced AI-assisted code navigation.
+
+---
+
+## 👩‍💻 Author
+
+**Moulya K M**
+
+B.E. Computer Science and Engineering – Artificial Intelligence and Machine Learning
+
+GitHub: [Moulya-k-m](https://github.com/Moulya-k-m)
+
+---
+
+*RepoLens — Explore your codebase. Understand your architecture. Build smarter.*
