@@ -12,7 +12,8 @@ import {
   AIStatus,
 } from '../types/api';
 
-const API_BASE = '/api/v1';
+const API_ORIGIN = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = `${API_ORIGIN}/api/v1`;
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
